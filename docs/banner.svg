@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0620"/><stop offset=".55" stop-color="#130a35"/><stop offset="1" stop-color="#05040d"/></linearGradient>
+    <linearGradient id="neon" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+    <radialGradient id="g1" cx=".15" cy=".1" r=".6"><stop offset="0" stop-color="#7c3aed" stop-opacity=".55"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx=".9" cy=".9" r=".5"><stop offset="0" stop-color="#22d3ee" stop-opacity=".4"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern>
+  </defs>
+  <rect width="1280" height="320" fill="url(#bg)"/>
+  <rect width="1280" height="320" fill="url(#grid)"/>
+  <rect width="1280" height="320" fill="url(#g1)"/>
+  <rect width="1280" height="320" fill="url(#g2)"/>
+  <text x="80" y="140" font-family="Orbitron, Verdana, sans-serif" font-weight="800" font-size="62" fill="#f5f3ff">Virtual Try-On</text>
+  <text x="80" y="212" font-family="Orbitron, Verdana, sans-serif" font-weight="800" font-size="62" fill="url(#neon)">Studio</text>
+  <text x="82" y="262" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#c4b5fd">Live AR try-on for glasses, hats &amp; earrings · AI stylist · embeddable widget</text>
+  <g transform="translate(900 40)">
+    <circle cx="150" cy="120" r="110" fill="none" stroke="url(#neon)" stroke-width="2" stroke-dasharray="6 10"/>
+    <ellipse cx="150" cy="130" rx="70" ry="88" fill="#f5c9a6"/>
+    <path d="M80 110 Q76 38 150 40 Q224 38 220 110 Q205 62 150 62 Q95 62 80 110Z" fill="#2b1d16"/>
+    <g transform="translate(62 92) scale(0.44)">
+      <path d="M14 46 Q200 18 386 46 L372 96 Q300 120 228 104 Q200 92 172 104 Q100 120 28 96Z" fill="url(#neon)" fill-opacity=".85" stroke="#e0f2fe" stroke-width="4"/>
+    </g>
+    <path d="M125 175 Q150 188 175 175" stroke="#c2416b" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="81" cy="150" r="9" fill="none" stroke="#fbbf24" stroke-width="3"/>
+    <circle cx="219" cy="150" r="9" fill="none" stroke="#fbbf24" stroke-width="3"/>
+    <g fill="#22d3ee"><circle cx="118" cy="118" r="3"/><circle cx="182" cy="118" r="3"/><circle cx="150" cy="58" r="3"/><circle cx="150" cy="218" r="3"/><circle cx="80" cy="138" r="3"/><circle cx="220" cy="138" r="3"/></g>
+  </g>
+</svg>
