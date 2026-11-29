@@ -27,9 +27,9 @@
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^24.19.2",
+    "@types/node": "24.19.4",
     "@types/pngjs": "^6.0.5",
-    "@types/react": "^19",
+    "@types/react": "19.3.3",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { CartDrawer } from "@/components/cart-drawer";
+import { LegalLinks } from "@/components/LegalLinks";
 
 export default function StoreLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -17,6 +18,7 @@ export default function StoreLayout({ children }: { children: React.ReactNode })
             <Link href="/try-on" className="hover:text-white">Try-On</Link>
             <Link href="/brands" className="hover:text-white">For brands</Link>
           </div>
+          <LegalLinks />
         </div>
       </footer>
       <CartDrawer />

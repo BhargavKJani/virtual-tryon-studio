@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Orbitron } from "next/font/google";
 import "./globals.css";
+import { SITE } from "@/lib/site";
 import { CartProvider } from "@/components/cart-provider";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -8,12 +9,17 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 const display = Orbitron({ variable: "--font-display", subsets: ["latin"], weight: ["500", "700", "800"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
   title: {
     default: "Virtual Try-On Studio · Neon Atelier",
     template: "%s · Virtual Try-On Studio",
   },
-  description:
-    "Try glasses, hats and earrings on live with your webcam. AI stylist, snapshot your look, and an embeddable try-on widget for brands.",
+  description: SITE.description,
+  applicationName: SITE.name,
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", siteName: SITE.name, url: "/", locale: "en_IN", title: `${SITE.name}: ${SITE.tagline}`, description: SITE.description },
+  twitter: { card: "summary_large_image", title: `${SITE.name}: ${SITE.tagline}`, description: SITE.description },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = { themeColor: "#05040d" };
