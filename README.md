@@ -8,6 +8,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/BhargavKJani/virtual-tryon-studio/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/BhargavKJani/virtual-tryon-studio/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Next.js" src="https://img.shields.io/badge/Next.js-16-000?logo=nextdotjs&logoColor=white" />
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white" />
   <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind-4-38bdf8?logo=tailwindcss&logoColor=white" />
@@ -185,3 +186,9 @@ docs/                  banner, screenshots, demo GIF
 ## ⚖️ License
 
 [MIT](LICENSE) © 2026 Bhargav Jani. All products, brands ("Neon Atelier") and artwork in this demo are fictional and original.
+
+## CI/CD
+
+Every push and pull request runs **GitHub Actions** (`.github/workflows/ci.yml`): typecheck, lint, unit tests, production build and Playwright browser tests. Vercel deploys `main` automatically, and `.github/workflows/smoke.yml` checks each successful deployment (pages, `/api/status`, payments and AI switched on in production) with `scripts/smoke.sh`.
+
+Working on this repo with Claude Code? The project skills in `.claude/skills/` explain the app (features → code, rules) and the **release** procedure.
