@@ -113,6 +113,6 @@ describe("/api/chat route (demo mode)", () => {
   it("GET reports whether AI is configured", async () => {
     vi.stubEnv("ANTHROPIC_API_KEY", "");
     const data = await (await GET()).json();
-    expect(data).toEqual({ ai: false, model: "claude-sonnet-5-5" });
+    expect(data).toEqual({ ai: false, model: "claude-haiku-5-5" });
   });
 });
