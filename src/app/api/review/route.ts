@@ -24,9 +24,9 @@ export async function POST(request: Request) {
   try {
     const res = await claude().messages.create({
       model: STYLIST_MODEL,
-      max_tokens: 800,
+      max_tokens: 2500,
       system: reviewSystemPrompt(),
-      output_config: { format: { type: "json_schema", schema: REVIEW_SCHEMA } },
+      output_config: { effort: "low", format: { type: "json_schema", schema: REVIEW_SCHEMA } },
       messages: [
         {
           role: "user",

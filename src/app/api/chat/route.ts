@@ -33,7 +33,8 @@ export async function POST(request: Request) {
   try {
     const res = await claude().messages.create({
       model: STYLIST_MODEL,
-      max_tokens: 600,
+      max_tokens: 2000,
+      output_config: { effort: "low" },
       system: buildSystemPrompt(faceShape),
       messages,
     });
