@@ -204,15 +204,15 @@ export function EmbedBuilder() {
 export function RoiCalculator() {
   const [visitors, setVisitors] = useState(40000);
   const [cr, setCr] = useState(1.8);
-  const [aov, setAov] = useState(85);
+  const [aov, setAov] = useState(1500);
   const r = estimateRoi({ monthlyVisitors: visitors, conversionRate: cr, averageOrderValue: aov });
-  const fmt = (n: number) => `$${n.toLocaleString("en-US")}`;
+  const fmt = (n: number) => `₹${n.toLocaleString("en-IN")}`;
   return (
     <div className="glass grid gap-6 rounded-3xl p-6 md:grid-cols-2">
       <div className="space-y-4 text-sm">
         <Range label="Monthly visitors" value={visitors} min={1000} max={500000} step={1000} onChange={setVisitors} display={visitors.toLocaleString("en-US")} />
         <Range label="Conversion rate" value={cr} min={0.2} max={6} step={0.1} onChange={setCr} display={`${cr.toFixed(1)}%`} />
-        <Range label="Average order value" value={aov} min={10} max={400} step={5} onChange={setAov} display={`$${aov}`} />
+        <Range label="Average order value" value={aov} min={200} max={10000} step={100} onChange={setAov} display={`₹${aov.toLocaleString("en-IN")}`} />
       </div>
       <div className="flex flex-col justify-center gap-3">
         <p className="text-sm text-white/55">Estimated extra revenue per month with try-on (+25% conversion, -4% returns)</p>
@@ -221,7 +221,7 @@ export function RoiCalculator() {
         </p>
         <p className="text-sm text-white/55">
           ≈ {r.extraOrders.toLocaleString("en-US")} extra orders on a {fmt(r.baseRevenue)} baseline. Growth pays for itself{" "}
-          {r.extraRevenue > 0 ? `${Math.max(1, Math.round(r.extraRevenue / 199))}×` : "-"} over.
+          {r.extraRevenue > 0 ? `${Math.max(1, Math.round(r.extraRevenue / 9999))}×` : "-"} over.
         </p>
       </div>
     </div>

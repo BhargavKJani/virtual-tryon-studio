@@ -13,9 +13,10 @@ export type CartAction =
   | { type: "hydrate"; lines: CartLine[] };
 
 export const MAX_QTY = 10;
-export const FREE_SHIPPING_THRESHOLD = 100;
-export const SHIPPING_FEE = 6.5;
-export const TAX_RATE = 0.08;
+export const FREE_SHIPPING_THRESHOLD = 999;
+export const SHIPPING_FEE = 79;
+/** Indian prices are GST-inclusive (MRP), so no tax is added at checkout. */
+export const TAX_RATE = 0;
 
 export function cartReducer(state: CartLine[], action: CartAction): CartLine[] {
   switch (action.type) {

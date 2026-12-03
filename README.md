@@ -12,7 +12,7 @@
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white" />
   <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind-4-38bdf8?logo=tailwindcss&logoColor=white" />
   <img alt="MediaPipe" src="https://img.shields.io/badge/MediaPipe-Face%20Landmarker-0097a7?logo=google&logoColor=white" />
-  <img alt="Claude" src="https://img.shields.io/badge/AI-Claude%20Sonnet%205.5-d97757" />
+  <img alt="Claude" src="https://img.shields.io/badge/AI-Claude%20Haiku%205.5-d97757" />
   <img alt="Vitest" src="https://img.shields.io/badge/unit-39%20passing-6e9f18?logo=vitest&logoColor=white" />
   <img alt="Playwright" src="https://img.shields.io/badge/e2e-9%20passing-2ead33?logo=playwright&logoColor=white" />
   <img alt="License" src="https://img.shields.io/badge/license-MIT-a78bfa" />
@@ -37,7 +37,10 @@ A demo fashion storefront where shoppers try glasses, hats and earrings on <b>li
 | 🎛️ **Mix & fine-tune** | One item per category (glasses, hats, earrings), with size / up-down / left-right sliders and an anchor debug overlay. |
 | 📸 **Snapshot & download** | Capture a watermarked PNG of your look into a gallery and download it. |
 | 🛍️ **Catalogue & bag** | 13 original SVG products, filters, search, sort, a persistent cart drawer with free-shipping progress, tax and a demo checkout. |
-| 🤖 **AI stylist "Lumi"** | Chat that recommends products from the live catalogue based on face shape, occasion and budget. Uses **Claude (`claude-sonnet-5-5`)** server-side and falls back to a deterministic **demo stylist** when no API key is set. "Try it" puts a pick straight onto the mirror. |
+| 🔍 **Face-shape scan** | Forehead, cheekbone, jaw and face-length ratios from the 478 landmarks, averaged over frames, classify round / oval / square / heart on-device. Feeds the stylist. |
+| ⭐ **AI look review** | Snapshot → Claude vision scores the look 1–10, lists what works, suggests tweaks and swaps from the catalogue. |
+| ₹ **UPI plans** | Free 3 AI styling sessions, then ₹9/day or ₹49/month via Razorpay with Google sign-in (shared billing kit). |
+| 🤖 **AI stylist "Lumi"** | Chat that recommends products from the live catalogue based on face shape, occasion and budget. Uses **Claude (`claude-haiku-5-5`)** server-side and falls back to a deterministic **demo stylist** when no API key is set. "Try it" puts a pick straight onto the mirror. |
 | 🏢 **For brands (B2B)** | Pricing tiers with monthly/annual toggle, ROI calculator, a live **embed-snippet builder** (script tag + Shopify Liquid) with a real widget preview, and a working `public/widget.js`. |
 | 🌌 **Futuristic UI** | Dark neon + glassmorphism, aurora background, scanline HUD, shimmering gradient type, smooth entrance animations, fully responsive, `prefers-reduced-motion` aware. |
 

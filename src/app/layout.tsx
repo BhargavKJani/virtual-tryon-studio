@@ -1,12 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Orbitron } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
+import { AccountProvider } from "@/components/AccountProvider";
 import { SITE } from "@/lib/site";
 import { CartProvider } from "@/components/cart-provider";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const display = Orbitron({ variable: "--font-display", subsets: ["latin"], weight: ["500", "700", "800"] });
+const geistSans = localFont({
+  src: "./fonts/Geist-Variable.woff2",
+  variable: "--font-geist-sans",
+  weight: "100 900",
+  display: "swap",
+});
+const geistMono = localFont({
+  src: "./fonts/GeistMono-Variable.woff2",
+  variable: "--font-geist-mono",
+  weight: "100 900",
+  display: "swap",
+});
+const display = localFont({
+  src: "./fonts/Orbitron-Variable.woff2",
+  variable: "--font-display",
+  weight: "400 900",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -32,7 +48,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <div className="bg-aurora" aria-hidden />
-        <CartProvider>{children}</CartProvider>
+        <AccountProvider>
+          <CartProvider>{children}</CartProvider>
+        </AccountProvider>
       </body>
     </html>
   );

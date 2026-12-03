@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { FaceShapeScanner, classifyFaceShape, faceRatios } from "@/lib/face-shape";
 import {
   Camera,
   CameraOff,
@@ -13,7 +14,7 @@ import {
   Sparkles,
   UserRound,
 } from "lucide-react";
-import { CATEGORIES, PRODUCTS, formatPrice, getProduct, type Category } from "@/lib/products";
+import { CATEGORIES, PRODUCTS, formatPrice, getProduct, type Category, type FaceShape } from "@/lib/products";
 import {
   DEFAULT_ADJUSTMENTS,
   anchorsFromLandmarks,
@@ -51,6 +52,10 @@ interface Props {
   onAddToBag?: (ids: string[]) => void;
   categories?: Category[];
   compact?: boolean;
+  /** Called when the on-device scan settles on a face shape (null when the face is lost or the source changes). */
+  onFaceShape?: (shape: FaceShape | null) => void;
+  /** Adds an "AI review" button to each snapshot. */
+  onReviewSnapshot?: (dataUrl: string) => void;
 }
 
 export function selectionWith(sel: Selection, productId: string): Selection {
@@ -59,7 +64,18 @@ export function selectionWith(sel: Selection, productId: string): Selection {
   return { ...sel, [p.category]: sel[p.category] === productId ? null : productId };
 }
 
-export function TryOnStudio({ selected, onSelectedChange, onAddToBag, categories, compact }: Props) {
+export function TryOnStudio({ selected, onSelectedChange, onAddToBag, categories, compact, onFaceShape, onReviewSnapshot }: Props) {
+  const scannerRef = useRef(new FaceShapeScanner());
+  const shapeRef = useRef<FaceShape | null>(null);
+  const onShapeRef = useRef(onFaceShape);
+  useEffect(() => {
+    onShapeRef.current = onFaceShape;
+  }, [onFaceShape]);
+  const reportShape = useCallback((shape: FaceShape | null) => {
+    if (shape === shapeRef.current) return;
+    shapeRef.current = shape;
+    onShapeRef.current?.(shape);
+  }, []);
   const cats = CATEGORIES.filter((c) => !categories || categories.includes(c.id));
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -116,6 +132,12 @@ export function TryOnStudio({ selected, onSelectedChange, onAddToBag, categories
 
   useEffect(() => stopCamera, [stopCamera]);
 
+  // A new source means a new face: restart the shape scan.
+  useEffect(() => {
+    scannerRef.current.reset();
+    reportShape(null);
+  }, [source, reportShape]);
+
   // Load the still image for sample / upload sources and resolve anchors.
   useEffect(() => {
     if (source.kind === "camera") return;
@@ -151,6 +173,8 @@ export function TryOnStudio({ selected, onSelectedChange, onAddToBag, categories
         const anchors = res.faceLandmarks[0] && anchorsFromLandmarks(res.faceLandmarks[0], width, height);
         if (anchors) {
           anchorsRef.current = anchors;
+          const ratios = faceRatios(res.faceLandmarks[0], width, height);
+          reportShape(ratios ? classifyFaceShape(ratios) : null);
           setTracking("detected");
           setNotice(null);
         } else {
@@ -259,6 +283,7 @@ export function TryOnStudio({ selected, onSelectedChange, onAddToBag, categories
             const res = landmarkerRef.current.detectForVideo(v, performance.now());
             const next = res.faceLandmarks[0] && anchorsFromLandmarks(res.faceLandmarks[0], width, height, true);
             if (next) {
+              reportShape(scannerRef.current.add(faceRatios(res.faceLandmarks[0], width, height)));
               anchorsRef.current = smoothAnchors(anchorsRef.current, next, 0.55);
               if (trackRef.current !== "tracking") { trackRef.current = "tracking"; setTracking("tracking"); }
             } else {
@@ -429,6 +454,16 @@ export function TryOnStudio({ selected, onSelectedChange, onAddToBag, categories
                 <div key={s.slice(-40) + i} className="relative shrink-0">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={s} alt={`Snapshot ${i + 1}`} className="h-28 rounded-lg ring-1 ring-white/15" />
+                  {onReviewSnapshot && (
+                    <button
+                      type="button"
+                      onClick={() => onReviewSnapshot(s)}
+                      className="absolute bottom-1.5 left-1.5 flex items-center gap-1 rounded-full bg-fuchsia-500 px-2 py-1 text-[11px] font-semibold text-white"
+                      data-testid="review-snapshot"
+                    >
+                      <Sparkles size={12} /> AI review
+                    </button>
+                  )}
                   <a
                     href={s}
                     download={`neon-atelier-look-${snapshots.length - i}.png`}

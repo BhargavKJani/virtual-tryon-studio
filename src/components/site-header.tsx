@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { AccountButton } from "./AccountButton";
 import { usePathname } from "next/navigation";
 import { ShoppingBag, Sparkles } from "lucide-react";
 import { useCart } from "./cart-provider";
@@ -8,6 +9,7 @@ import { useCart } from "./cart-provider";
 const LINKS: { href: string; label: string; long?: string }[] = [
   { href: "/shop", label: "Shop" },
   { href: "/try-on", label: "Try-On", long: " Mirror" },
+  { href: "/pricing", label: "Plans" },
   { href: "/brands", label: "For brands" },
 ];
 
@@ -42,6 +44,7 @@ export function SiteHeader() {
             );
           })}
         </div>
+        <AccountButton />
         <button
           type="button"
           onClick={() => setOpen(true)}

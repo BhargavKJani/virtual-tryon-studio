@@ -12,7 +12,7 @@ export const TIERS: Tier[] = [
   {
     id: "starter",
     name: "Starter",
-    monthly: 49,
+    monthly: 2999,
     tryOns: "5,000 try-ons / mo",
     features: [
       "Embeddable widget + Shopify app",
@@ -26,7 +26,7 @@ export const TIERS: Tier[] = [
   {
     id: "growth",
     name: "Growth",
-    monthly: 199,
+    monthly: 9999,
     tryOns: "50,000 try-ons / mo",
     highlight: true,
     features: [
@@ -62,7 +62,8 @@ export function annualPrice(monthly: number): number {
 
 export function tierPrice(tier: Tier, billing: "monthly" | "annual"): string {
   if (tier.monthly === null) return "Custom";
-  return billing === "monthly" ? `$${tier.monthly}` : `$${Math.round(annualPrice(tier.monthly) / 12)}`;
+  const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+  return billing === "monthly" ? inr(tier.monthly) : inr(Math.round(annualPrice(tier.monthly) / 12));
 }
 
 export interface RoiInput {

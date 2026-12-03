@@ -52,7 +52,7 @@ test.describe("Virtual try-on (demo mode)", () => {
 
     await page.getByTestId("cart-button").click();
     await expect(page.getByTestId("cart-line")).toHaveCount(3);
-    await expect(page.getByTestId("cart-total")).toHaveText("$234.36"); // $217 (129+39+49) + 8% tax, free shipping
+    await expect(page.getByTestId("cart-total")).toHaveText("₹3,747"); // ₹2,199 + ₹699 + ₹849, GST included, free shipping
     await page.getByTestId("checkout-link").click();
     await page.getByTestId("place-order").click();
     await expect(page.getByTestId("order-confirmed")).toBeVisible();
@@ -88,7 +88,7 @@ test.describe("Virtual try-on (demo mode)", () => {
 
   test("AI stylist (demo mode) recommends products that can be tried on", async ({ page }) => {
     await page.goto("/try-on");
-    await page.getByTestId("chat-input").fill("I have a round face, show me glasses under $100");
+    await page.getByTestId("chat-input").fill("I have a round face, show me glasses under ₹2,000");
     await page.getByTestId("chat-send").click();
     await expect(page.getByTestId("stylist-mode")).toHaveText("Demo mode");
     await expect(page.getByTestId("assistant-message").last()).toContainText(/round face/i);
@@ -113,9 +113,9 @@ test.describe("Store & brands", () => {
 
   test("for-brands page: pricing toggle, embed builder and live widget preview", async ({ page }) => {
     await page.goto("/brands");
-    await expect(page.getByTestId("price-growth")).toHaveText("$199");
+    await expect(page.getByTestId("price-growth")).toHaveText("₹9,999");
     await page.getByTestId("billing-annual").click();
-    await expect(page.getByTestId("price-growth")).toHaveText("$166");
+    await expect(page.getByTestId("price-growth")).toHaveText("₹8,333");
 
     await page.getByTestId("embed-shop").fill("Lunar Optics");
     await expect(page.getByTestId("embed-snippet")).toContainText('data-shop="lunar-optics"');
@@ -130,4 +130,21 @@ test.describe("Store & brands", () => {
     expect(res.ok()).toBe(true);
     expect(await res.text()).toContain("vto:add-to-cart");
   });
+});
+
+test("face-shape bar and AI look review (demo mode)", async ({ page }) => {
+  await page.goto("/try-on");
+  await expect(page.getByTestId("face-shape")).toContainText("Face shape");
+  await page.getByLabel("Face shape").selectOption("round");
+  await expect(page.getByTestId("face-shape")).toContainText("Angular frames");
+  await page.getByTestId("snapshot").click();
+  await page.getByTestId("review-snapshot").first().click();
+  const review = page.getByTestId("look-review");
+  await expect(review.getByTestId("review-score")).toBeVisible();
+  await expect(review).toContainText("Quick review");
+});
+
+test("shopper plans page", async ({ page }) => {
+  await page.goto("/pricing");
+  await expect(page.getByText("Everything is free right now")).toBeVisible();
 });

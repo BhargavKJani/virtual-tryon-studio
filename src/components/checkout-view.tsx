@@ -48,7 +48,7 @@ export function CheckoutView() {
           <div className="mt-4 space-y-1 border-t border-white/10 pt-4 text-sm text-white/70">
             <p className="flex justify-between"><span>Subtotal</span><span>{formatPrice(totals.subtotal)}</span></p>
             <p className="flex justify-between"><span>Shipping</span><span>{totals.shipping ? formatPrice(totals.shipping) : "Free"}</span></p>
-            <p className="flex justify-between"><span>Tax</span><span>{formatPrice(totals.tax)}</span></p>
+            <p className="flex justify-between"><span>GST</span><span>Included</span></p>
             <p className="flex justify-between pt-2 text-lg font-bold text-white"><span>Total</span><span>{formatPrice(totals.total)}</span></p>
           </div>
           <button

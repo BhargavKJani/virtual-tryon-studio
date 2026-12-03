@@ -11,9 +11,12 @@ export interface StylistReply {
   mode: "ai" | "demo";
 }
 
-export const STYLIST_MODEL = "claude-sonnet-5-5";
+// Haiku 5.5 keeps an AI styling session well under ₹1, so the ₹9 / ₹49 plans stay profitable.
+export const STYLIST_MODEL = "claude-haiku-5-5";
 
-export function buildSystemPrompt(): string {
+export const FACE_SHAPES: FaceShape[] = ["round", "oval", "square", "heart"];
+
+export function buildSystemPrompt(faceShape?: FaceShape): string {
   const catalogue = PRODUCTS.map(
     (p) =>
       `- ${p.id} | ${p.name} | ${p.category} | ${formatPrice(p.price)} | styles: ${p.styles.join(", ")} | flatters: ${p.faceShapes.join(", ")} face shapes | ${p.description}`,
@@ -26,7 +29,11 @@ export function buildSystemPrompt(): string {
     "Keep replies under 110 words, warm and specific, and explain *why* each pick suits them (face shape, occasion, style).",
     "Finish every reply with one final line in exactly this format, listing 1-3 product ids you recommend:",
     "PRODUCTS: id-one, id-two",
-  ].join("\n");
+    "Prices are in Indian rupees. Many shoppers are dressing for weddings, festivals, college or office in India.",
+    faceShape ? `The mirror's on-device face scan says this shopper has a ${faceShape} face. Use it unless they say otherwise.` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
 }
 
 /** Pull the trailing PRODUCTS line out of a model reply. */
@@ -73,8 +80,8 @@ export function detectIntent(text: string) {
   const categories = (Object.keys(CATEGORY_WORDS) as Category[]).filter((c) =>
     CATEGORY_WORDS[c].some((w) => t.includes(w)),
   );
-  const budgetMatch = t.match(/(?:under|below|less than|max|<)\s*\$?\s*(\d{2,4})/);
-  const budget = budgetMatch ? Number(budgetMatch[1]) : undefined;
+  const budgetMatch = t.match(/(?:under|below|less than|max|within|<)\s*(?:₹|rs\.?|inr|\$)?\s*(\d[\d,]{1,7})/);
+  const budget = budgetMatch ? Number(budgetMatch[1].replace(/,/g, "")) : undefined;
   return { shape, styles, categories, budget };
 }
 

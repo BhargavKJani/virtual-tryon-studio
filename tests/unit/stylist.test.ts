@@ -41,13 +41,13 @@ describe("detectIntent", () => {
 
 describe("mockStylist", () => {
   it("recommends only glasses that flatter a round face within budget", () => {
-    const r = mockStylist([{ role: "user", content: "round face, glasses under $100" }]);
+    const r = mockStylist([{ role: "user", content: "round face, glasses under ₹1,500" }]);
     expect(r.mode).toBe("demo");
     expect(r.productIds.length).toBeGreaterThan(0);
     for (const id of r.productIds) {
       const p = getProduct(id)!;
       expect(p.category).toBe("glasses");
-      expect(p.price).toBeLessThanOrEqual(100);
+      expect(p.price).toBeLessThanOrEqual(1500);
     }
     expect(r.productIds[0]).toMatch(/kitsune-cateye|pixel-square/);
     expect(r.reply).toMatch(/round face/i);

@@ -5,6 +5,9 @@ import { Bot, Loader2, Send, ScanFace, Plus } from "lucide-react";
 import { formatPrice, getProduct } from "@/lib/products";
 import type { ChatMessage, StylistReply } from "@/lib/stylist";
 import { useCart } from "./cart-provider";
+import { useAccount } from "./AccountProvider";
+import { postWithSession } from "@/lib/ai-session";
+import type { FaceShape } from "@/lib/products";
 
 interface UiMessage extends ChatMessage {
   productIds?: string[];
@@ -12,13 +15,15 @@ interface UiMessage extends ChatMessage {
 
 const SUGGESTIONS = [
   "I have a round face, what glasses suit me?",
-  "Bold party look under $100",
+  "Bold party look under ₹1,500",
   "Minimal earrings for work",
   "Futuristic festival outfit",
 ];
 
-export function StylistChat({ onTry, className = "" }: { onTry?: (productId: string) => void; className?: string }) {
+export function StylistChat({ onTry, className = "", faceShape }: { onTry?: (productId: string) => void; className?: string; faceShape?: FaceShape | null }) {
   const { add } = useCart();
+  const acc = useAccount();
+  const [notice, setNotice] = useState<string | null>(null);
   const [messages, setMessages] = useState<UiMessage[]>([
     {
       role: "assistant",
@@ -43,16 +48,12 @@ export function StylistChat({ onTry, className = "" }: { onTry?: (productId: str
     setInput("");
     setLoading(true);
     try {
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          // The greeting is UI-only; the API expects the conversation to start with the user.
-          messages: next.slice(1).map(({ role, content }) => ({ role, content })),
-        }),
+      const { data, notice: n } = await postWithSession<StylistReply & { sessionOk?: boolean }>(acc, "/api/chat", {
+        // The greeting is UI-only; the API expects the conversation to start with the user.
+        messages: next.slice(1).map(({ role, content }) => ({ role, content })),
+        ...(faceShape ? { faceShape } : {}),
       });
-      const data = (await res.json()) as StylistReply & { error?: string };
-      if (!res.ok) throw new Error(data.error ?? "Request failed");
+      setNotice(n ?? (data.mode === "demo" && acc.billing && acc.ai && !acc.account ? "Sign in with Google for 3 free AI styling sessions by Claude." : null));
       setMode(data.mode);
       setMessages((m) => [...m, { role: "assistant", content: data.reply, productIds: data.productIds }]);
     } catch {
@@ -140,6 +141,7 @@ export function StylistChat({ onTry, className = "" }: { onTry?: (productId: str
           </button>
         ))}
       </div>
+      {notice && <p className="px-4 pb-1 text-xs text-amber-200" data-testid="stylist-notice">{notice}</p>}
       <form
         className="flex gap-2 border-t border-white/10 p-3"
         onSubmit={(e) => {

@@ -30,7 +30,8 @@ describe("catalogue", () => {
   });
 
   it("formats prices", () => {
-    expect(formatPrice(89)).toBe("$89.00");
+    expect(formatPrice(1499)).toBe("₹1,499");
+    expect(formatPrice(125000)).toBe("₹1,25,000");
   });
 });
 
@@ -71,11 +72,11 @@ describe("cart", () => {
 
   it("computes totals with shipping threshold and tax", () => {
     expect(cartTotals([])).toMatchObject({ subtotal: 0, shipping: 0, total: 0, count: 0 });
-    const small = cartTotals([{ productId: "quasar-studs", qty: 1 }]); // $29
+    const small = cartTotals([{ productId: "quasar-studs", qty: 1 }]); // ₹499
     expect(small.shipping).toBe(SHIPPING_FEE);
-    expect(small.tax).toBeCloseTo(2.32);
-    expect(small.total).toBeCloseTo(29 + SHIPPING_FEE + 2.32);
-    const big = cartTotals([{ productId: "synth-visor", qty: 1 }]); // $129
+    expect(small.tax).toBe(0); // GST-inclusive prices
+    expect(small.total).toBe(499 + SHIPPING_FEE);
+    const big = cartTotals([{ productId: "synth-visor", qty: 1 }]); // ₹2,199
     expect(big.shipping).toBe(0);
     expect(big.count).toBe(1);
   });
@@ -83,10 +84,10 @@ describe("cart", () => {
 
 describe("brands", () => {
   it("annual pricing gives two months free", () => {
-    expect(annualPrice(49)).toBe(490);
+    expect(annualPrice(2999)).toBe(29990);
     const growth = TIERS.find((t) => t.id === "growth")!;
-    expect(tierPrice(growth, "monthly")).toBe("$199");
-    expect(tierPrice(growth, "annual")).toBe("$166");
+    expect(tierPrice(growth, "monthly")).toBe("₹9,999");
+    expect(tierPrice(growth, "annual")).toBe("₹8,333");
     expect(tierPrice(TIERS.find((t) => t.id === "enterprise")!, "annual")).toBe("Custom");
   });
 

@@ -86,7 +86,7 @@ export function CartDrawer() {
             <dl className="mt-4 space-y-1 border-t border-white/10 pt-4 text-sm">
               <Row label="Subtotal" value={formatPrice(totals.subtotal)} />
               <Row label="Shipping" value={totals.shipping ? formatPrice(totals.shipping) : "Free"} />
-              <Row label="Tax (8%)" value={formatPrice(totals.tax)} />
+              <Row label="GST" value="Included" />
               <Row label="Total" value={formatPrice(totals.total)} strong />
             </dl>
             <Link href="/checkout" className="btn btn-primary mt-4 w-full" onClick={() => setOpen(false)} data-testid="checkout-link">

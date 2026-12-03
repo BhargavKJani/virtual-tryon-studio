@@ -1,6 +1,9 @@
-import Anthropic from "@anthropic-ai/sdk";
 import { connection } from "next/server";
+import { claude } from "@/lib/anthropic";
+import { aiGate } from "@/lib/billing/gate";
+import type { FaceShape } from "@/lib/products";
 import {
+  FACE_SHAPES,
   STYLIST_MODEL,
   buildSystemPrompt,
   mockStylist,
@@ -10,38 +13,39 @@ import {
 } from "@/lib/stylist";
 
 export async function POST(request: Request) {
-  let body: unknown;
+  let body: Record<string, unknown>;
   try {
     body = await request.json();
   } catch {
     return Response.json({ error: "Invalid JSON body" }, { status: 400 });
   }
-  const messages = sanitizeMessages((body as { messages?: unknown })?.messages);
+  const messages = sanitizeMessages(body?.messages);
   if (!messages.length || messages.at(-1)?.role !== "user") {
     return Response.json({ error: "Send at least one user message" }, { status: 400 });
   }
+  const faceShape = FACE_SHAPES.includes(body.faceShape as FaceShape) ? (body.faceShape as FaceShape) : undefined;
 
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) return Response.json(mockStylist(messages));
+  // Claude only for a signed-in user with an open AI session (free uses or a paid plan).
+  const allowed = await aiGate(request, body);
+  const sessionOk = allowed || !body.session;
+  if (!allowed) return Response.json({ ...mockStylist(messages), sessionOk });
 
   try {
-    const client = new Anthropic({ apiKey });
-    const res = await client.messages.create({
+    const res = await claude().messages.create({
       model: STYLIST_MODEL,
       max_tokens: 600,
-      system: buildSystemPrompt(),
+      system: buildSystemPrompt(faceShape),
       messages,
     });
     const text = res.content
       .map((b) => (b.type === "text" ? b.text : ""))
       .join("")
       .trim();
-    const parsed = parseRecommendation(text);
-    const payload: StylistReply = { ...parsed, mode: "ai" };
-    return Response.json(payload);
+    const payload: StylistReply = { ...parseRecommendation(text), mode: "ai" };
+    return Response.json({ ...payload, sessionOk });
   } catch (err) {
     console.error("[stylist] Claude request failed, using demo stylist:", err);
-    return Response.json({ ...mockStylist(messages), fallback: true });
+    return Response.json({ ...mockStylist(messages), fallback: true, sessionOk });
   }
 }
 

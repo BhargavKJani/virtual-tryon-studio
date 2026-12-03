@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Bot, Camera, ImageUp, Puzzle, ScanFace, Share2 } from "lucide-react";
+import { ArrowRight, Bot, Camera, ImageUp, Puzzle, ScanFace, Share2, Sparkles, Star } from "lucide-react";
 import { HeroMirror } from "@/components/hero-mirror";
 import { ProductCard } from "@/components/product-card";
 import { PRODUCTS } from "@/lib/products";
@@ -7,9 +7,10 @@ import { PRODUCTS } from "@/lib/products";
 const FEATURES = [
   { icon: ScanFace, title: "Live face tracking", body: "MediaPipe Face Landmarker maps 478 points in real time, so frames, hats and earrings follow every tilt." },
   { icon: ImageUp, title: "Photo upload", body: "No webcam? Drop in a selfie. We detect your face in the photo and fit products automatically." },
-  { icon: Camera, title: "Sample models", body: "Browse on any device with pre-mapped illustrated models. No camera or permissions needed." },
+  { icon: Sparkles, title: "Face-shape scan", body: "Your camera measures forehead, cheekbones and jaw on your device and tells you if you're round, oval, square or heart. Nothing is uploaded." },
+  { icon: Star, title: "AI look review", body: "Snap a look and Claude rates it out of 10, says what works and suggests pieces that suit your face better." },
   { icon: Share2, title: "Snapshot your look", body: "Capture a watermarked PNG of your outfit and download or share it in one tap." },
-  { icon: Bot, title: "AI stylist", body: "Lumi, powered by Claude, recommends pieces for your face shape, budget and occasion." },
+  { icon: Bot, title: "AI stylist", body: "Lumi, powered by Claude, picks pieces for your face shape, budget in ₹ and occasion: weddings, festivals, college or office." },
   { icon: Puzzle, title: "Embeddable widget", body: "Brands add the whole mirror to any store with one script tag or our Shopify app." },
 ];
 
@@ -86,7 +87,7 @@ export default function Home() {
           <div>
             <p className="mb-2 text-xs uppercase tracking-[0.3em] text-fuchsia-300">For brands</p>
             <h2 className="font-[family-name:var(--font-display)] text-3xl font-bold">Put this mirror on your store.</h2>
-            <p className="mt-3 max-w-xl text-white/60">One script tag or a Shopify app install. Plans from $49/month, with a 14-day free trial.</p>
+            <p className="mt-3 max-w-xl text-white/60">One script tag or a Shopify app install. Plans from ₹2,999/month, with a 14-day free trial.</p>
           </div>
           <Link href="/brands" className="btn btn-primary !px-6 !py-3">See pricing <ArrowRight size={16} /></Link>
         </div>
