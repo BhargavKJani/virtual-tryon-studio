@@ -1,18 +1,15 @@
 "use client";
 
-import Link from "next/link";
 import { useAccount } from "./AccountProvider";
 import { BillingPricing } from "./BillingPricing";
 
-/** Real UPI plans when Razorpay + Supabase are configured; otherwise everything stays free in demo mode. */
+/**
+ * Shopper plans. With payments on (APP_MODE=live + Supabase + Razorpay keys) it sells the ₹ plans;
+ * in demo-only mode it shows the same plans marked "coming soon" and sends people to the free mirror.
+ */
 export function ShopperPlans() {
   const { billing, ready } = useAccount();
+  if (!ready) return <div className="min-h-[28rem]" aria-busy="true" />;
   if (billing) return <BillingPricing />;
-  return (
-    <div className="glass mx-auto max-w-xl rounded-3xl p-8 text-center">
-      <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold">Everything is free right now</h1>
-      <p className="mt-3 text-white/60">{ready ? "The mirror, face-shape scan and demo stylist are free to use." : "Loading plans…"}</p>
-      <Link href="/try-on" className="btn btn-primary mt-6 inline-flex">Open the mirror</Link>
-    </div>
-  );
+  return <BillingPricing demo startHref="/try-on" />;
 }

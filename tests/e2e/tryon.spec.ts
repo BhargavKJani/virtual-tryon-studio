@@ -146,5 +146,8 @@ test("face-shape bar and AI look review (demo mode)", async ({ page }) => {
 
 test("shopper plans page", async ({ page }) => {
   await page.goto("/pricing");
-  await expect(page.getByText("Everything is free right now")).toBeVisible();
+  await expect(page.getByTestId("demo-banner")).toContainText("Demo mode");
+  await expect(page.getByTestId("plan-month")).toContainText("₹49");
+  await page.getByTestId("demo-start").click();
+  await expect(page).toHaveURL(/try-on/);
 });
